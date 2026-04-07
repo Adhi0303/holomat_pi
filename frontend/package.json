@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"npm run start:backend\" \"vite\"",
-    "start:backend": "cd ../holomat-backend && cross-env PYTHONIOENCODING=utf8 python -m uvicorn main:app --reload --port 8001",
+    "dev": "vite",
+    
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
