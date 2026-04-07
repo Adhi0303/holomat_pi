@@ -1,0 +1,83 @@
+/* HoloMat — Design Tokens (eDEX-UI Inspired) */
+:root {
+  /* ── Primary Colors ── */
+  --color-primary: #00D4FF;          /* Arc Reactor Cyan */
+  --color-primary-dim: #007a94;      /* Dimmed Cyan */
+  --color-secondary: #FFD700;        /* Gold Accent */
+  --color-accent: #00F5FF;           /* Bright Cyan */
+
+  /* ── Status Colors ── */
+  --color-success: #00FF88;
+  --color-warning: #FF6B00;
+  --color-error: #FF3366;
+
+  /* ── Background Layers (Elevation = Brightness) ── */
+  --color-bg-base: #0a0e14;         /* Deepest layer */
+  --color-bg-surface: #0d1117;      /* Panel backgrounds */
+  --color-bg-panel: #131920;        /* Elevated panels */
+  --color-bg-elevated: #1a2028;     /* Active / hovered panels */
+  --color-bg-input: #0a0e14;        /* Input fields */
+
+  /* ── Text Colors ── */
+  --color-text-primary: #d4dae2;    /* Not pure white — easier on eyes */
+  --color-text-secondary: #8892B0;
+  --color-text-muted: #4A5568;
+  --color-text-accent: var(--color-primary);
+
+  /* ── Border & Zone Styling ── */
+  --zone-border: 1px solid rgba(0, 212, 255, 0.15);
+  --zone-border-active: 1px solid rgba(0, 212, 255, 0.4);
+  --zone-header-height: 28px;
+  --zone-header-bg: rgba(0, 212, 255, 0.05);
+
+  /* ── Glow Effects ── */
+  --glow-primary: 0 0 10px rgba(0, 212, 255, 0.3);
+  --glow-primary-intense: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.2);
+  --glow-success: 0 0 10px rgba(0, 255, 136, 0.3);
+  --glow-warning: 0 0 10px rgba(255, 107, 0, 0.3);
+  --glow-error: 0 0 10px rgba(255, 51, 102, 0.3);
+  --glow-inset: inset 0 0 30px rgba(0, 212, 255, 0.03);
+
+  /* ── Spacing (8pt grid) ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* ── Border Radius (SHARP — eDEX style) ── */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-full: 9999px;   /* Only for status dots */
+
+  /* ── Typography ── */
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-terminal: 'JetBrains Mono', monospace;
+
+  --text-xs: 0.65rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.85rem;
+  --text-lg: 1rem;
+  --text-xl: 1.15rem;
+  --text-2xl: 1.4rem;
+  --text-3xl: 1.8rem;
+  --text-4xl: 2.2rem;
+
+  /* ── Transitions ── */
+  --transition-fast: 100ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 350ms ease;
+
+  /* ── Z-Index ── */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-overlay: 100;
+  --z-modal: 1000;
+  --z-scanline: 9999;
+}

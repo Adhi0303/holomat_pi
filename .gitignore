@@ -1,0 +1,20 @@
+# Python cache
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.venv/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# ENV FILES - Never commit secrets!
+backend/.env
+frontend/.env.local
+
+# Generated content
+backend/static/generated/*
+backend/static/models/*
+
+# OS
+.DS_Store
+Thumbs.db
