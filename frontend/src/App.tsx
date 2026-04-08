@@ -11,6 +11,7 @@ import { useVoiceAssistant } from './hooks/useVoiceAssistant'
 import { HandTrackingOverlay } from './components/HandTrackingOverlay'
 import { VirtualHandCursor } from './components/VirtualHandCursor'
 import { useHandClick } from './hooks/useHandClick'
+import { useGestureSync } from './hooks/useGestureSync'
 
 // New eDEX-UI Zone Components
 import { SystemInfoPanel } from './components/SystemInfoPanel'
@@ -44,6 +45,9 @@ function App() {
   const { userName, lastResponse } = useAppStore()
   const { isConnected } = useApiData()
   const { isListening, isSpeaking, transcript, toggleListening, processTextCommand } = useVoiceAssistant()
+
+  // Gesture sync: display mode (projector receives gestures from laptop)
+  const { lastGesture, lastAuth, isAwake, isConnected: syncConnected } = useGestureSync('display')
 
   // Activate hand→click dispatcher when on dashboard
   useHandClick()
@@ -90,6 +94,42 @@ function App() {
     window.addEventListener('jarvis-3d-generated', handle3DGen as EventListener)
     return () => window.removeEventListener('jarvis-3d-generated', handle3DGen as EventListener)
   }, [])
+
+  // Handle incoming gesture actions from laptop (via WebSocket)
+  const MODES_LIST = ['home', 'scan', 'design', 'model', 'canvas', 'measure', 'analytics', 'settings', 'export']
+  useEffect(() => {
+    if (!lastGesture || lastGesture.gesture === 'none') return
+
+    switch (lastGesture.action) {
+      case 'next_mode': {
+        const idx = MODES_LIST.indexOf(activeMode)
+        const next = MODES_LIST[(idx + 1) % MODES_LIST.length]
+        setActiveMode(next)
+        break
+      }
+      case 'prev_mode': {
+        const idx = MODES_LIST.indexOf(activeMode)
+        const prev = MODES_LIST[(idx - 1 + MODES_LIST.length) % MODES_LIST.length]
+        setActiveMode(prev)
+        break
+      }
+      case 'select':
+      case 'confirm':
+        // Could trigger a click on the focused element
+        break
+      case 'back':
+        setActiveMode('home')
+        break
+    }
+  }, [lastGesture])
+
+  // Handle face auth from laptop
+  useEffect(() => {
+    if (!lastAuth) return
+    if (lastAuth.success && screenState !== 'dashboard') {
+      setScreenState('welcome')
+    }
+  }, [lastAuth])
 
   // Keyboard shortcut: ESC to reset
   useEffect(() => {
@@ -337,6 +377,74 @@ function App() {
 
       {/* ── Virtual Hand Cursor (full-screen pointer following hand position) ── */}
       {screenState === 'dashboard' && <VirtualHandCursor />}
+
+      {/* ── Sleep/Wake Overlay (PIR-driven) ── */}
+      <AnimatePresence>
+        {!isAwake && (
+          <motion.div
+            key="sleep-overlay"
+            className="sleep-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5, ease: 'easeInOut' }}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 99999,
+              background: 'radial-gradient(ellipse at center, rgba(0,5,15,0.95) 0%, rgba(0,0,0,1) 70%)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '24px',
+              cursor: 'none',
+            }}
+          >
+            {/* Breathing glow ring */}
+            <motion.div
+              animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.7, 0.3] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              style={{
+                width: '120px',
+                height: '120px',
+                borderRadius: '50%',
+                border: '2px solid rgba(0, 212, 255, 0.3)',
+                boxShadow: '0 0 40px rgba(0, 212, 255, 0.15), inset 0 0 20px rgba(0, 212, 255, 0.1)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <motion.div
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                style={{
+                  fontSize: '28px',
+                  color: 'rgba(0, 212, 255, 0.6)',
+                  fontFamily: 'Share Tech Mono, monospace',
+                  letterSpacing: '0.1em',
+                }}
+              >
+                ⬡
+              </motion.div>
+            </motion.div>
+
+            <motion.span
+              animate={{ opacity: [0.4, 0.8, 0.4] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              style={{
+                color: 'rgba(0, 212, 255, 0.4)',
+                fontSize: '14px',
+                fontFamily: 'Share Tech Mono, monospace',
+                letterSpacing: '0.3em',
+              }}
+            >
+              HOLOMAT — STANDBY
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
